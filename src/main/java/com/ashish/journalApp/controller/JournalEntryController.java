@@ -1,3 +1,4 @@
+/*
 package com.ashish.journalApp.controller;
 
 import com.ashish.journalApp.entity.JournalEntry;
@@ -40,3 +41,4 @@ public class JournalEntryController {
         return journalEntry.put(id, myEntry);
     }
 }
+*/
