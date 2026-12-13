@@ -22,7 +22,7 @@ public class UserController {
     private UserService userService;
 
     @GetMapping
-    public ResponseEntity<List<User>> getAllUsers(){
+    public ResponseEntity<List<User>> getAllUsers() {
         List<User> users = userService.getAll();
         return new ResponseEntity<>(users, HttpStatus.OK);
     }
@@ -43,15 +43,24 @@ public class UserController {
     }
 
     @PutMapping("/{userName}")
-    public ResponseEntity<User> updateUser(@PathVariable String userName, @RequestBody User entry){
-            User user = userService.findByUserName(userName);
-            if(user != null){
-                user.setUserName(entry.getUserName());
-                user.setPassword(entry.getPassword());
-                userService.saveEntry(user);
-                return ResponseEntity.ok(user);
-            }
-            return ResponseEntity.notFound().build();
-    }
+    public ResponseEntity<?> updateUser(@PathVariable String userName, @RequestBody User entry) {
+        User user = userService.findByUserName(userName);
 
+        if (user == null)
+        {
+            return ResponseEntity.notFound().build();
+        }
+
+        try
+        {
+            user.setUserName(entry.getUserName());
+            user.setPassword(entry.getPassword());
+            userService.saveEntry(user);
+            return ResponseEntity.ok(user);
+        } catch (DuplicateKeyException e)
+        {
+            log.warn("Rejected rename because the username already exists");
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Username already exists");
+        }
+    }
 }
