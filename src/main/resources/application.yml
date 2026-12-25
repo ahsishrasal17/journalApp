@@ -1,11 +1,3 @@
-spring:
-  mongodb:
-    uri: mongodb+srv://ashishrasal07_db_user:ZXOf1GDnvwJ8O0dh@cluster0.zdkdgnh.mongodb.net/
-    database: journaldb
-    auto-index-creation: true
-
-
-server:
-  port: 8080
-  servlet:
-    context-path: /journal
+##spring:
+##  profiles:
+##    active: prod
