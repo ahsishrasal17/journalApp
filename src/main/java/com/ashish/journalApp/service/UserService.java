@@ -6,6 +6,8 @@ import com.ashish.journalApp.repository.JournalEntryRepository;
 import com.ashish.journalApp.repository.UserRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.bson.types.ObjectId;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -25,6 +27,8 @@ public class UserService {
 
     private static final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
+    //private static final Logger logger = LoggerFactory.getLogger(UserService.class);
+
     public void saveUser(User user){
             userRepository.save(user);
     }
@@ -37,6 +41,7 @@ public class UserService {
             userRepository.save(user);
             return true;
         }catch (Exception e){
+            log.debug("Error occured for {} ", user.getUserName(), e);
             return false;
         }
     }
