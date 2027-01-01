@@ -32,8 +32,7 @@ public class UserServiceTest {
     @ParameterizedTest
     @CsvSource({
             "1,1,2",
-            "10,2,12",
-            "3,3,9"
+            "10,2,12"
     })
     public void test(int a, int b, int expected){
         assertEquals(expected, a+b, "failed for: ");
